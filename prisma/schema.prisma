@@ -1,0 +1,327 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id       Int    @id @default(autoincrement())
+  email    String @unique
+  password String
+}
+
+model Setting {
+  key   String @id
+  value String @db.Text
+}
+
+model Category {
+  id         Int       @id @default(autoincrement())
+  name       String
+  slug       String    @unique
+  image      String?
+  imageAlt   String?
+  focusKeyword String?
+  secondaryKeywords String? @db.Text
+  metaTitle  String?
+  metaDescription String? @db.Text
+  sortOrder  Int       @default(0)
+  active     Boolean   @default(true)
+  showOnHome Boolean   @default(true)
+  inMenu     Boolean   @default(true)
+  inNav      Boolean   @default(false)
+  products   Product[]
+  parentId   Int?
+  parent     Category?  @relation("Sub", fields: [parentId], references: [id], onDelete: SetNull)
+  children   Category[] @relation("Sub")
+}
+
+model Product {
+  id          Int       @id @default(autoincrement())
+  name        String
+  slug        String    @unique
+  price       Int
+  oldPrice    Int?
+  brand       String?
+  options     String?
+  images      String?   @db.Text
+  imageAlt    String?
+  imageAlts   String?   @db.Text
+  focusKeyword String?
+  secondaryKeywords String? @db.Text
+  metaTitle   String?
+  metaDescription String? @db.Text
+  description String?   @db.Text
+  stock       Int       @default(100)
+  priceOnRequest Boolean @default(false)
+  emiMonthly  Int?
+  tagline     String?
+  headline    String?
+  badge       String?
+  highlights  String?   @db.Text
+  dayToDay    String?   @db.Text
+  cardPoints  String?   @db.Text
+  warrantyReplace String?
+  warrantyService String?
+  installNote String?   @db.Text
+  afterSales  String?   @db.Text
+  detailImage String?   @db.Text
+  isTrending  Boolean   @default(false)
+  isFeatured  Boolean   @default(false)
+  active      Boolean   @default(true)
+  categoryId  Int?
+  category    Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  createdAt   DateTime  @default(now())
+
+  @@index([categoryId])
+}
+
+model Banner {
+  id        Int     @id @default(autoincrement())
+  title     String?
+  subtitle  String?
+  buttonText String?
+  image     String  @db.Text
+  mobileImage String? @db.Text
+  imageAlt  String?
+  link      String?
+  showText  Boolean @default(false)
+  textPos   String?
+  textColor String?
+  overlay   String?
+  position  String  @default("hero")
+  sortOrder Int     @default(0)
+  active    Boolean @default(true)
+}
+
+model ProductSection {
+  id         Int     @id @default(autoincrement())
+  title      String
+  source     String  @default("category")
+  categoryId Int?
+  productIds String? @db.Text
+  limit      Int     @default(10)
+  sortOrder  Int     @default(0)
+  active     Boolean @default(true)
+}
+
+model Page {
+  id              Int     @id @default(autoincrement())
+  title           String
+  slug            String  @unique
+  sections        String? @db.LongText
+  focusKeyword    String?
+  secondaryKeywords String? @db.Text
+  ogImage         String? @db.Text
+  metaTitle       String?
+  metaDescription String? @db.Text
+  active          Boolean @default(true)
+}
+
+model Order {
+  id            Int         @id @default(autoincrement())
+  orderNo       String      @unique
+  customerId    Int?
+  name          String
+  phone         String
+  address       String      @db.Text
+  note          String?     @db.Text
+  refCode       String?
+  discount      Int         @default(0)
+  area          String
+  paymentMethod String
+  trxId         String?
+  status        String      @default("pending")
+  subtotal      Int
+  delivery      Int
+  total         Int
+  createdAt     DateTime    @default(now())
+  items         OrderItem[]
+}
+
+model OrderItem {
+  id        Int     @id @default(autoincrement())
+  orderId   Int
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId Int?
+  name      String
+  image     String? @db.Text
+  price     Int
+  qty       Int
+
+  @@index([orderId])
+}
+
+model Customer {
+  id        Int      @id @default(autoincrement())
+  name      String
+  phone     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+}
+
+model Affiliate {
+  id         Int      @id @default(autoincrement())
+  name       String
+  email      String
+  phone      String   @unique
+  password   String
+  code       String   @unique
+  area       String?
+  kind       String?
+  status     String   @default("active")
+  adminNote  String?  @db.Text
+  isCustomer Boolean  @default(false)
+  payoutMethod  String?
+  payoutAccount String?
+  createdAt  DateTime @default(now())
+  referrals  Referral[]
+}
+
+model Referral {
+  id          Int       @id @default(autoincrement())
+  affiliateId Int
+  affiliate   Affiliate @relation(fields: [affiliateId], references: [id], onDelete: Cascade)
+  orderId     Int?
+  source      String    @default("manual")
+  friendName  String
+  friendPhone String
+  amount      Int       @default(0)
+  ratePct     Int       @default(0)
+  reward      Int       @default(0)
+  status      String    @default("pending")
+  adminNote   String?   @db.Text
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([affiliateId])
+  @@index([friendPhone])
+  @@index([orderId])
+}
+
+// uploaded images/videos live in the database so uploads also work on Vercel (read-only disk)
+model Media {
+  id        String   @id
+  mime      String
+  data      Bytes
+  createdAt DateTime @default(now())
+}
+
+// ---- RoyalGuardBD content blocks (all editable from /admin) ----
+model Stat {
+  id        Int     @id @default(autoincrement())
+  value     String
+  label     String
+  sortOrder Int     @default(0)
+  active    Boolean @default(true)
+}
+
+model Client {
+  id        Int     @id @default(autoincrement())
+  name      String
+  logo      String  @db.Text
+  logoAlt   String?
+  link      String?
+  sortOrder Int     @default(0)
+  active    Boolean @default(true)
+}
+
+model Story {
+  id        Int     @id @default(autoincrement())
+  title     String
+  videoUrl  String  @db.Text
+  thumb     String? @db.Text
+  thumbAlt  String?
+  sortOrder Int     @default(0)
+  active    Boolean @default(true)
+}
+
+model Feature {
+  id        Int     @id @default(autoincrement())
+  title     String
+  text      String  @db.Text
+  sortOrder Int     @default(0)
+  active    Boolean @default(true)
+}
+
+model Faq {
+  id        Int     @id @default(autoincrement())
+  question  String
+  answer    String  @db.Text
+  sortOrder Int     @default(0)
+  active    Boolean @default(true)
+}
+
+model MenuItem {
+  id        Int     @id @default(autoincrement())
+  label     String
+  link      String
+  area      String  @default("header")
+  groupName String?
+  sortOrder Int     @default(0)
+  active    Boolean @default(true)
+}
+
+model Inquiry {
+  id            Int      @id @default(autoincrement())
+  type          String   @default("contact")
+  name          String
+  phone         String
+  email         String?
+  subject       String?
+  message       String?  @db.Text
+  preferredDate String?
+  status        String   @default("new")
+  adminNote     String?  @db.Text
+  createdAt     DateTime @default(now())
+
+  @@index([type, status])
+}
+
+model Job {
+  id         Int     @id @default(autoincrement())
+  title      String
+  slug       String  @unique
+  department String?
+  type       String?
+  location   String?
+  experience String? @db.Text
+  salary     String?
+  deadline   String?
+  image      String? @db.Text
+  body       String? @db.Text
+  questions  String? @db.Text
+  sortOrder  Int     @default(0)
+  active     Boolean @default(true)
+}
+
+// private applicant files: only the admin can download them
+model JobFile {
+  id        String   @id @default(uuid())
+  name      String
+  mime      String
+  data      Bytes    @db.MediumBlob
+  kind      String?  // "cv" or "extra"
+  applicant String?  // applicant's name, shown in Media Library → Applicant files
+  job       String?  // job title they applied for
+  inquiryId Int?     // the Inquiry row this file belongs to
+  createdAt DateTime @default(now())
+
+  @@index([inquiryId])
+}
+
+model Comparison {
+  id         Int     @id @default(autoincrement())
+  title      String
+  productIds String? @db.Text
+  sortOrder  Int     @default(0)
+  active     Boolean @default(true)
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}

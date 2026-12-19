@@ -1,0 +1,662 @@
+{
+ "about": [
+  {
+   "type": "hero",
+   "title": "The company behind the smart homes",
+   "text": "RoyalGuardBD Technology Limited is the pioneer of smart home automation in Bangladesh, automating homes here since 2020. We are not a marketplace reselling boxes — we are an automation company with our own engineers, our own service bench and a brand outlet you can walk into."
+  },
+  {
+   "type": "text",
+   "title": "Who we are",
+   "text": "We started in 2020, bringing professional smart home automation to Bangladesh, and have been building on it ever since — smart door locks, switches, lighting, security devices, cleaning robots and complete home automation for homes, offices, hotels and developer projects, all under one brand and one accountable team.\n\nEvery device we sell is genuine and carries an official warranty. Every installation is done by RoyalGuardBD’s own trained engineers — never handed off to third-party technicians. And when something needs attention, our hotline answers long after the sale.\n\nYou can try everything in person at our brand outlet: Shop-120, Plaza A.R Shopping Mall, House 2, Road 14, Dhanmondi, Dhaka-1209."
+  },
+  {
+   "type": "text",
+   "title": "Our mission",
+   "text": "Automation you can live with. Technology should make a home calmer, safer and easier to run — not add another remote to lose. Our job is to design automation around the way you actually live, install it properly, and stand behind it for life."
+  },
+  {
+   "type": "cards",
+   "title": "The numbers",
+   "items": [
+    {
+     "title": "6,500+",
+     "text": "Homes automated across Bangladesh"
+    },
+    {
+     "title": "250+",
+     "text": "Corporate clients served"
+    },
+    {
+     "title": "100+",
+     "text": "Product variations in our range"
+    },
+    {
+     "title": "100+",
+     "text": "Automation projects successfully completed"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "title": "Why people trust us",
+   "text": "✓ Installed and configured by our own engineers\n✓ Genuine devices with official brand warranty\n✓ A real showroom in Dhanmondi — try before you decide\n✓ Hotline support after the sale, for life"
+  },
+  {
+   "type": "hero",
+   "title": "See what a RoyalGuardBD home feels like",
+   "text": "Walk through it room by room, or talk to a human being first.",
+   "button": "Experience RoyalGuardBD",
+   "link": "/experience-royalguardbd"
+  }
+ ],
+ "contact": [
+  {
+   "type": "hero",
+   "title": "Talk to RoyalGuardBD",
+   "text": "Call, message or walk in — whichever suits you. You will always reach our own team, not a call centre."
+  },
+  {
+   "type": "cards",
+   "title": "",
+   "items": [
+    {
+     "title": "Call the hotline",
+     "text": "Talk to a real person about products, orders or service.\n09666-770809\n01825-777111",
+     "link": "tel:01825777111"
+    },
+    {
+     "title": "WhatsApp",
+     "text": "Send photos, ask questions, get quick answers on the go.",
+     "link": "https://wa.me/8801825777111"
+    },
+    {
+     "title": "Email",
+     "text": "For quotations, corporate enquiries and documents.\nsupport@royalguardbd.com",
+     "link": "mailto:support@royalguardbd.com"
+    },
+    {
+     "title": "Visit the brand outlet",
+     "text": "Shop-120, Plaza A.R Shopping Mall, House 2, Road 14, Dhanmondi, Dhaka-1209"
+    }
+   ]
+  },
+  {
+   "type": "form",
+   "title": "Send us a message",
+   "text": "A question about a product, an order, or a full automation plan — write to us and a RoyalGuardBD team member will get back to you within one working day.\n\n✓ Replies within one working day\n✓ Honest answers — no pushy sales talk"
+  }
+ ],
+ "support": [
+  {
+   "type": "hero",
+   "title": "Support request",
+   "text": "Something not working right? We fix what we sell. Tell us what is happening and our own service team will take it from there."
+  },
+  {
+   "type": "form",
+   "title": "Need help right now?",
+   "text": "09666-770809\n01825-777111\n\nOur team responds within one working day. For urgent lock issues, call the hotline first."
+  }
+ ],
+ "career": [
+  {
+   "type": "hero",
+   "dark": "yes",
+   "title": "Join our team",
+   "text": "Build the smart homes of Bangladesh with a team that designs, installs and services what it sells."
+  },
+  {
+   "type": "cards",
+   "title": "See our open positions",
+   "items": [
+    {
+     "title": "Cinematographer (Mohammadpur, Dhaka)",
+     "text": "Experience: 2-5 years in professional cinematography, TVC, commercial or branded content production\nDeadline: Open until filled"
+    }
+   ]
+  },
+  {
+   "type": "form",
+   "title": "Apply",
+   "text": "Tell us about yourself and the role you are interested in."
+  }
+ ],
+ "affiliates": [
+  {
+   "type": "hero",
+   "dark": "yes",
+   "title": "Earn up to ৳1,00,000",
+   "text": "For every customer you refer to RoyalGuardBD.\nপরিচিতজনকে স্মার্টলাইফের কথা বলুন, তাঁদের প্রতিটি অর্ডারে পান ৬% পর্যন্ত।"
+  },
+  {
+   "type": "cards",
+   "title": "Our customers. Our brand ambassadors.",
+   "items": [
+    {
+     "title": "6%",
+     "text": "RoyalGuardBD customers: anyone who has bought from RoyalGuardBD."
+    },
+    {
+     "title": "4%",
+     "text": "Everyone else: friends of RoyalGuardBD who recommend us."
+    }
+   ]
+  },
+  {
+   "type": "cards",
+   "title": "Attention can be bought. A recommendation has to be earned.",
+   "items": [
+    {
+     "title": "01 We choose what we sell, carefully",
+     "text": "Our security engineers vet every model before it earns a place in our range."
+    },
+    {
+     "title": "02 Automating homes in Bangladesh since 2020",
+     "text": "Our own engineers, service bench and brand outlet."
+    },
+    {
+     "title": "03 We listen first, then suggest what fits",
+     "text": "The consultation is free, with no strings attached."
+    },
+    {
+     "title": "04 Installed by our own people",
+     "text": "No third-party technicians, no guesswork."
+    },
+    {
+     "title": "05 Our support does not end",
+     "text": "Warranty periods end. Our support does not."
+    }
+   ]
+  },
+  {
+   "type": "cards",
+   "title": "Choose whichever is easiest",
+   "items": [
+    {
+     "title": "Just recommend us",
+     "text": "Tell your friend about RoyalGuardBD in your own words."
+    },
+    {
+     "title": "Share your link",
+     "text": "Your friend fills in a short form and the referral is recorded."
+    },
+    {
+     "title": "Give your code",
+     "text": "Your friend mentions your code when they contact us or order."
+    }
+   ]
+  },
+  {
+   "type": "cards",
+   "title": "Your friend benefits too",
+   "items": [
+    {
+     "title": "৳500 off",
+     "text": "On your friend's first RoyalGuardBD order of ৳10,000 or more."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "title": "For example",
+   "text": "Friend pays ৳10,000 → Customer ৳600 · Friend of RoyalGuardBD ৳400\n৳20,000 → ৳1,200 · ৳800\n৳50,000 → ৳3,000 · ৳2,000\n৳1,00,000 → ৳6,000 · ৳4,000\n\n✓ Up to ৳1,00,000 per referred customer, with no limit on how many people you refer\n✓ Earned when the order is complete: paid, delivered or installed\n✓ Paid within 7 working days to bKash, Nagad or a bank account\n✓ A cancelled or refunded order earns nothing"
+  },
+  {
+   "type": "text",
+   "title": "Straight answers",
+   "text": "Do I need a link or a code?\nNo. You can simply recommend us, then tell us who you referred, before they buy or within 24 hours of their purchase."
+  },
+  {
+   "type": "form",
+   "title": "Become an ambassador",
+   "text": "Fill in the short form and our team will contact you.\n\nPaid within 7 working days to bKash, Nagad or a bank account."
+  }
+ ],
+ "transparency": [
+  {
+   "type": "hero",
+   "dark": "yes",
+   "title": "Transparency",
+   "text": "Smart devices guard doors, watch rooms and hold family routines. Here is who we are, how we choose what we sell and what standing behind it means — in plain words."
+  },
+  {
+   "type": "cards",
+   "title": "The company, on paper",
+   "items": [
+    {
+     "title": "Legal name",
+     "text": "RoyalGuardBD"
+    },
+    {
+     "title": "Automating homes since",
+     "text": "2020"
+    },
+    {
+     "title": "Brand outlet",
+     "text": "Shop-120, Plaza A.R Shopping Mall, House 2, Road 14, Dhanmondi, Dhaka-1209"
+    },
+    {
+     "title": "Team",
+     "text": "30+ members — security engineers, QA experts and expert technicians, employed by us"
+    },
+    {
+     "title": "Hotline",
+     "text": "01825-777111 · 09666-770809"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "title": "Why what you cannot see matters to us",
+   "text": "Many smart devices are available in multiple versions that look nearly identical but differ significantly in their internal components, materials and quality standards. These differences are often impossible to identify from the product, packaging or model number alone.\n\nWe could source lower-specification versions at a lower cost. We choose not to compromise on the components that affect reliability, sensor accuracy, battery safety and security.\n\n✓ Our security engineers vet every model before it earns a place in our catalog.\n✓ Global brands such as Philips and Google reach us only through authorized distributors.\n✓ RoyalGuardBD-branded devices go further: we work directly with the manufacturer at the component level.\n✓ Every unit is tested by our own team in Bangladesh before delivery.\n✓ Serial numbers go into our records, so the service history follows your device for years."
+  },
+  {
+   "type": "text",
+   "title": "What our price includes",
+   "text": "You may find the same model number listed elsewhere for less. We would rather acknowledge that openly than suggest otherwise.\n\nOur price reflects the version verified by our engineers, installation by trained technicians we employ, a written warranty with at-home service, long-term access to spare parts and support after the sale.\n\nIf another provider offers the same verified version, installation, warranty and long-term service at a lower price — and confirms it all in writing — that may genuinely be the better deal."
+  },
+  {
+   "type": "text",
+   "title": "Security, in plain words",
+   "text": "✓ We do not sell products that fail our technical and security review.\n✓ Accounts are set up on your phone using your own credentials.\n✓ Before you buy, we explain which features need internet.\n✓ If we learn of a security issue, we contact affected customers directly."
+  },
+  {
+   "type": "text",
+   "title": "The warranty, in plain words",
+   "text": "✓ Covered — manufacturing defects and hardware faults within the warranty period.\n✓ Not covered — accidental or physical damage, misuse, or unauthorized repair.\n✓ How claims work — contact our hotline."
+  },
+  {
+   "type": "cards",
+   "title": "Where we fall short",
+   "items": [
+    {
+     "title": "Outside the big cities, we are slower",
+     "text": "We provide at-home service in every district, but not at the same speed everywhere. In and around Dhaka, Chattogram and Cox’s Bazar visits happen fast. Beyond those areas, a visit can take 3 to 10 business days."
+    },
+    {
+     "title": "We are not the cheapest",
+     "text": "The pricing section above explains where the money goes. If price is your main constraint, we are probably the wrong shop."
+    },
+    {
+     "title": "We carry fewer models",
+     "text": "Every lock passes our engineers’ quality checks and security vetting, our technicians train on it and we stock its spare parts. That takes time and money, so we cannot pick up everything the market offers."
+    },
+    {
+     "title": "Installation books out",
+     "text": "Every installation is done by our own team of 10+ expert technicians, never freelancers. A large corporate project can fill slots overnight."
+    },
+    {
+     "title": "A model we pulled: the RoyalGuardBD F1 Pro",
+     "text": "We sold the F1 Pro until August 2025. An updated chip made face recognition struggle with bearded faces. Sixty-seven units were affected. We replaced them under warranty and stopped selling the model."
+    },
+    {
+     "title": "We damaged a customer’s door",
+     "text": "Our technician damaged the panel of an expensive door while fitting a lock. It was our fault. We covered the full replacement, and every installation now starts with a door assessment."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "title": "Safety is part of the product",
+   "text": "Smart-home devices interact with electricity, batteries, moving parts and the physical spaces around your family.\n\nWe review component quality, electrical compatibility, battery condition, heat management, mechanical reliability and installation requirements before adding a product to our range.\n\nNo device is completely free from risk. Our responsibility is to reduce avoidable risks through careful selection, proper installation and support."
+  },
+  {
+   "type": "text",
+   "title": "The people who show up",
+   "text": "Every installation is handled by RoyalGuardBD’s own salaried technicians. We do not rely on commission-based installers or outsource the work.\n\nYears of completed installations and customer experiences are publicly available on our Facebook and YouTube channels."
+  },
+  {
+   "type": "text",
+   "title": "Questions we’ll always answer",
+   "text": "01 Who installs it and who do I call in two years?\n02 Is this the version your engineers verified?\n03 What exactly does the warranty cover — in writing?\n04 Where does service happen for this product?\n05 Can I see it working before I pay?"
+  },
+  {
+   "type": "hero",
+   "dark": "yes",
+   "title": "Come see for yourself",
+   "text": "Every flagship lock is mounted and working at our brand outlet — bring your questions.",
+   "button": "Book a Meeting",
+   "link": "/book-meeting"
+  }
+ ],
+ "experience": [
+  {
+   "type": "hero",
+   "dark": "yes",
+   "title": "Automation you can live with.",
+   "text": "A smart home is not a box of gadgets — it is how your home behaves when you arrive, sleep, cook and leave. RoyalGuardBD designs that behaviour around your routine, installs it with our own engineers, and stays on the line for life."
+  },
+  {
+   "type": "cards",
+   "title": "How it works",
+   "items": [
+    {
+     "title": "1 Free consultation",
+     "text": "We listen first, then suggest what actually fits your routine and budget."
+    },
+    {
+     "title": "2 Site visit & design",
+     "text": "Our engineers check your doors, wiring and Wi-Fi, then design a room-by-room plan."
+    },
+    {
+     "title": "3 Professional installation",
+     "text": "RoyalGuardBD's own team fits and configures every device."
+    },
+    {
+     "title": "4 Lifetime support hotline",
+     "text": "Our hotline and service bench are a phone call away."
+    }
+   ]
+  },
+  {
+   "type": "cards",
+   "title": "Your home, room by room",
+   "items": [
+    {
+     "title": "Entrance",
+     "text": "A smart lock opens with your face, fingerprint, card or PIN, and a video doorbell shows who is outside."
+    },
+    {
+     "title": "Living room",
+     "text": "One touch shifts the room from bright family evening to soft movie mode."
+    },
+    {
+     "title": "Bedroom",
+     "text": "One-touch night mode: the lights fade and the room is ready for sleep."
+    },
+    {
+     "title": "Kitchen & safety",
+     "text": "Gas and smoke detectors alert your phone the moment something is wrong."
+    },
+    {
+     "title": "Office & corporate",
+     "text": "Access control for offices, hotel locks and automation that scales."
+    }
+   ]
+  },
+  {
+   "type": "hero",
+   "dark": "yes",
+   "title": "Trusted by 250+ corporate clients",
+   "text": "From office access control to full-floor automation, RoyalGuardBD scopes, installs and maintains corporate deployments with its own engineering team.",
+   "button": "Contact us",
+   "link": "/contact"
+  },
+  {
+   "type": "form",
+   "title": "Start with a free consultation",
+   "text": "✓ Designed around your routine\n✓ Works with your existing wiring\n✓ Clear pricing before any commitment"
+  }
+ ],
+ "compare": [
+  {
+   "type": "hero",
+   "dark": "yes",
+   "title": "Compare Smart Products",
+   "text": "Select two or three products to compare features, price, warranty and after-sales support side by side."
+  }
+ ],
+ "home": [
+  {
+   "type": "hero",
+   "dark": "yes",
+   "title": "The Future is Now",
+   "text": "Smart Home Automation in Bangladesh\nComplete home automation solution in one place.",
+   "button": "Our Catalog",
+   "link": "/shop",
+   "image": "https://smartlife.com.bd/img/home-hero.jpg",
+   "id": "hero",
+   "video": ""
+  },
+  {
+   "type": "cards",
+   "title": "",
+   "items": [
+    {
+     "title": "6500+ Satisfied Clients",
+     "text": "Customer service at core",
+     "link": "",
+     "image": ""
+    },
+    {
+     "title": "100+ Smart Devices",
+     "text": "Selected by seasoned experts",
+     "link": "",
+     "image": ""
+    },
+    {
+     "title": "Free Expert Consultation",
+     "text": "Focused on your requirements",
+     "link": "",
+     "image": ""
+    },
+    {
+     "title": "DIY/Tailored Solution",
+     "text": "Rely on our expertise",
+     "link": "",
+     "image": ""
+    }
+   ],
+   "id": "stats"
+  },
+  {
+   "type": "logos",
+   "title": "Trusted by Leading Organizations",
+   "items": [
+    {
+     "title": "nokshikola",
+     "text": "",
+     "link": "",
+     "image": "https://smartlife.com.bd/img/clients/nokshikola.png"
+    },
+    {
+     "title": "haque",
+     "text": "",
+     "link": "",
+     "image": "https://smartlife.com.bd/img/clients/haque.png"
+    },
+    {
+     "title": "pride",
+     "text": "",
+     "link": "",
+     "image": "https://smartlife.com.bd/img/clients/pride.png"
+    },
+    {
+     "title": "bsmmu",
+     "text": "",
+     "link": "",
+     "image": "https://smartlife.com.bd/img/clients/bsmmu.png"
+    },
+    {
+     "title": "concord",
+     "text": "",
+     "link": "",
+     "image": "https://smartlife.com.bd/img/clients/concord.png"
+    },
+    {
+     "title": "star-tech",
+     "text": "",
+     "link": "",
+     "image": "https://smartlife.com.bd/img/clients/star-tech.png"
+    },
+    {
+     "title": "square",
+     "text": "",
+     "link": "",
+     "image": "https://smartlife.com.bd/img/clients/square.png"
+    },
+    {
+     "title": "urban-design",
+     "text": "",
+     "link": "",
+     "image": "https://smartlife.com.bd/img/clients/urban-design.png"
+    },
+    {
+     "title": "aga-khan-academy",
+     "text": "",
+     "link": "",
+     "image": "https://smartlife.com.bd/img/clients/aga-khan-academy.png"
+    },
+    {
+     "title": "nasir-group",
+     "text": "",
+     "link": "",
+     "image": "https://smartlife.com.bd/img/clients/nasir-group.png"
+    },
+    {
+     "title": "noman-group",
+     "text": "",
+     "link": "",
+     "image": "https://smartlife.com.bd/img/clients/noman-group.png"
+    },
+    {
+     "title": "alliance-properties",
+     "text": "",
+     "link": "",
+     "image": "https://smartlife.com.bd/img/clients/alliance-properties.png"
+    },
+    {
+     "title": "bashundhara-group",
+     "text": "",
+     "link": "",
+     "image": "https://smartlife.com.bd/img/clients/bashundhara-group.png"
+    },
+    {
+     "title": "asset-developments",
+     "text": "",
+     "link": "",
+     "image": "https://smartlife.com.bd/img/clients/asset-developments.png"
+    },
+    {
+     "title": "mana-bay",
+     "text": "",
+     "link": "",
+     "image": "https://smartlife.com.bd/img/clients/mana-bay.png"
+    },
+    {
+     "title": "neeshorgo",
+     "text": "",
+     "link": "",
+     "image": "https://smartlife.com.bd/img/clients/neeshorgo.png"
+    }
+   ],
+   "id": "logos"
+  },
+  {
+   "type": "hero",
+   "title": "Ovalin Edge",
+   "text": "For people who want one lock for the long run: Bangladesh’s first dual-camera smart door lock, backed by a 10-year spare-parts support guarantee across our service zones.",
+   "button": "Discover Ovalin",
+   "link": "/product/ovalin-edge-door-lock",
+   "image": "https://smartlife.com.bd/img/products/ovaline-cutout.png",
+   "id": "flagship",
+   "label": "The flagship standard in smart door locks",
+   "sub": "The best smart door lock in Bangladesh.",
+   "features": "3D face recognition\nPalm & fingerprint unlock\nDual-camera doorway view\nBright FHD display\n5000mAh battery\nNight vision & tamper alerts"
+  },
+  {
+   "type": "cards",
+   "title": "Client Stories",
+   "items": [
+    {
+     "title": "RoyalGuardBD client, Dhaka",
+     "text": "প্রত্যাশা বনাম প্রাপ্তি",
+     "link": "https://youtu.be/Wfp8dIZJG_4",
+     "image": "https://i.ytimg.com/vi/Wfp8dIZJG_4/mqdefault.jpg"
+    },
+    {
+     "title": "RoyalGuardBD client, Dhaka",
+     "text": "চাবিহীন জীবনের অভিজ্ঞতা যেমন!",
+     "link": "https://youtu.be/TlGZ5ufHDOM",
+     "image": "https://i.ytimg.com/vi/TlGZ5ufHDOM/mqdefault.jpg"
+    },
+    {
+     "title": "RoyalGuardBD client, 4 years on",
+     "text": "ঝামেলা ভাবতাম, এখন অভ্যাস",
+     "link": "https://youtu.be/xSRYwK7Pt5Q",
+     "image": "https://i.ytimg.com/vi/xSRYwK7Pt5Q/mqdefault.jpg"
+    },
+    {
+     "title": "RoyalGuardBD client",
+     "text": "এটা এখন একটা অভ্যাস হয়ে গেছে!",
+     "link": "https://youtu.be/fNNqCGAb3F0",
+     "image": "https://i.ytimg.com/vi/fNNqCGAb3F0/mqdefault.jpg"
+    }
+   ],
+   "id": "stories",
+   "text": "Real experiences from RoyalGuardBD homes across Bangladesh"
+  },
+  {
+   "type": "cards",
+   "title": "The RoyalGuardBD Standard",
+   "items": [
+    {
+     "title": "A real, reachable team",
+     "text": "A 30+ member team — security engineers, QA experts and expert technicians, all employed by us.",
+     "link": "",
+     "image": ""
+    },
+    {
+     "title": "Vetted for your security",
+     "text": "If a model doesn’t clear our security engineers’ vetting, we don’t sell it.",
+     "link": "",
+     "image": ""
+    },
+    {
+     "title": "Installed the right way",
+     "text": "Our own technicians install and configure it carefully and cleanly.",
+     "link": "",
+     "image": ""
+    },
+    {
+     "title": "After-sales, stated up front",
+     "text": "Every product page shows what’s covered and where service happens, before you pay.",
+     "link": "",
+     "image": ""
+    }
+   ],
+   "id": "standard",
+   "text": "A smart device becomes part of your home’s security. This is what standing behind one actually takes."
+  },
+  {
+   "id": "questions",
+   "type": "cards",
+   "title": "Five questions worth asking any seller",
+   "items": [
+    {
+     "title": "Who installs it?",
+     "text": "RoyalGuardBD: our own highly trained technicians."
+    },
+    {
+     "title": "Who repairs it — and where?",
+     "text": "RoyalGuardBD: our own team. For products that need expert handling, we come to your home."
+    },
+    {
+     "title": "Has it been checked for security flaws?",
+     "text": "RoyalGuardBD: our security engineers vet every model."
+    },
+    {
+     "title": "What exactly does after-sales cover?",
+     "text": "RoyalGuardBD: it varies by product — we publish each product’s full coverage before you buy."
+    },
+    {
+     "title": "Who ensures the quality and security of the product?",
+     "text": "RoyalGuardBD: our engineers and sourcing experts."
+    }
+   ]
+  },
+  {
+   "type": "products",
+   "title": "Our Products",
+   "text": "Smart home automation for every corner of your home",
+   "id": "products"
+  },
+  {
+   "type": "form",
+   "title": "Have a Project in Mind?",
+   "text": "Brand Outlet\nShop-120, Plaza A.R Shopping Mall, House 2, Road 14, Dhanmondi, Dhaka-1209\nPhone\n09666-770809, 01825-777111\nEmail\nsupport@royalguardbd.com",
+   "id": "form"
+  }
+ ]
+}
