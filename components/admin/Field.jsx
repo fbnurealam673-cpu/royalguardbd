@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { Upload, X, Images, Star } from 'lucide-react';
-import { uploadFile } from '@/lib/clientUpload';
+import { uploadFile, uploadVideo } from '@/lib/clientUpload';
 import SafeImg from '@/components/SafeImg';
 import MediaPicker from './MediaPicker';
 import SeoPanel from './SeoPanel';
@@ -12,6 +12,7 @@ import HeroSlide from '@/components/HeroSlide';
 export default function Field({ f, value, onChange, options = [], form, resource }) {
   const [busy, setBusy] = useState(false);
   const [lib, setLib] = useState(false);
+  const [pct, setPct] = useState(null);
   const label = <label className="mb-1 block text-sm font-medium text-slate-700">{f.label}{f.required && <span className="text-red-500"> *</span>}{f.hint && <span className="mt-0.5 block text-xs font-normal text-slate-400">{f.hint}</span>}{f.max && <span className={`mt-0.5 block text-xs font-normal ${String(value ?? '').length > f.max ? 'text-amber-600' : 'text-slate-400'}`}>{String(value ?? '').length} / {f.max}</span>}</label>;
   const v = value ?? '';
 
@@ -164,14 +165,32 @@ export default function Field({ f, value, onChange, options = [], form, resource
     );
   }
   if (f.type === 'video') {
+    const isFile = /^\/uploads\/|\.(mp4|webm)(\?|#|$)/i.test(v);
+    const ytm = String(v).match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([A-Za-z0-9_-]{11})/);
+    const upVideo = async (e) => {
+      const file = e.target.files?.[0];
+      e.target.value = '';
+      if (!file) return;
+      setPct(0);
+      try { onChange(await uploadVideo(file, setPct)); } catch (er) { alert(er.message); }
+      setPct(null);
+    };
     return (
       <div>{label}
         <div className="flex gap-2">
-          <input value={v} onChange={(e) => onChange(e.target.value)} placeholder="/uploads/... বা https://..." className="input" />
-          <label className="btn-outline shrink-0 cursor-pointer px-3 text-sm"><Upload size={14} />{busy ? '...' : 'Upload'}
-            <input type="file" accept="video/mp4,video/webm" className="hidden" onChange={(e) => pick(e, false)} />
+          <input value={v} onChange={(e) => onChange(e.target.value)} placeholder="https://youtu.be/... অথবা ডান পাশে ভিডিও আপলোড করুন" className="input" disabled={pct !== null} />
+          <label className={`btn-outline shrink-0 cursor-pointer px-3 text-sm ${pct !== null ? 'pointer-events-none opacity-60' : ''}`}><Upload size={14} />{pct !== null ? pct + '%' : 'ভিডিও আপলোড'}
+            <input type="file" accept="video/mp4,video/webm" className="hidden" onChange={upVideo} />
           </label>
         </div>
+        {pct !== null && (
+          <div className="mt-2">
+            <div className="h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full bg-primary transition-all" style={{ width: pct + '%' }} /></div>
+            <p className="mt-1 text-xs text-slate-500">আপলোড হচ্ছে... {pct}% — পেজ বন্ধ করবেন না।</p>
+          </div>
+        )}
+        {pct === null && v && isFile && <video src={v} controls preload="metadata" className="mt-2 aspect-video w-full max-w-sm rounded-lg bg-black" />}
+        {pct === null && ytm && <img src={`https://i.ytimg.com/vi/${ytm[1]}/mqdefault.jpg`} alt="" className="mt-2 aspect-video w-full max-w-[12rem] rounded-lg object-cover" />}
       </div>
     );
   }

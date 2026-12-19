@@ -3,6 +3,7 @@ import { prisma } from '@/lib/prisma';
 import { RESOURCES, cleanBody } from '@/lib/resources';
 import { treeIds } from '@/lib/utils';
 import { SYSTEM_PAGES } from '@/lib/pages';
+import { deleteVideo } from '@/lib/videoStore';
 
 export async function PUT(req, { params }) {
   const r = RESOURCES[params.resource];
@@ -29,6 +30,9 @@ export async function DELETE(_, { params }) {
     const p = await prisma.page.findUnique({ where: { id: Number(params.id) } });
     if (Object.hasOwn(SYSTEM_PAGES, p?.slug)) return NextResponse.json({ error: 'এই পেজ delete করা যাবে না' }, { status: 400 });
   }
+  const old = r.model === 'story' ? await prisma.story.findUnique({ where: { id: Number(params.id) } }) : null;
   await prisma[r.model].delete({ where: { id: Number(params.id) } });
+  // a deleted client story takes its uploaded video with it (if no other story uses the same file)
+  if (old?.videoUrl?.startsWith('/uploads/') && !(await prisma.story.count({ where: { videoUrl: old.videoUrl } }))) await deleteVideo(old.videoUrl);
   return NextResponse.json({ ok: true });
 }

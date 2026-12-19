@@ -9,35 +9,53 @@ const yt = (l) => String(l).split(/youtu\.be\/|v=/)[1]?.split(/[?&]/)[0];
 const lines = (t) => String(t || '').split('\n').filter(Boolean);
 const Btn = ({ href, children, line }) => <Link href={href || '#'} className={`rounded-md border px-5 py-3 text-sm font-bold ${line ? 'border-white/40 bg-black/20 text-white' : 'border-primary bg-primary text-white'}`}>{children}</Link>;
 
+const ytOf = (l) => (String(l || '').match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([A-Za-z0-9_-]{11})/) || [])[1] || yt(l);
+const fileOf = (x) => x.video || (/^\/uploads\/|\.(mp4|webm)(\?|#|$)/i.test(x.link || '') ? x.link : '');
+// small preview image for a list card; an uploaded video with no thumbnail shows its own first frame
+function Thumb({ x, className }) {
+  const f = fileOf(x);
+  if (!x.image && f) return <video src={f + '#t=0.5'} preload="metadata" muted playsInline className={className} />;
+  return <img src={x.image} alt="" loading="lazy" className={className} />;
+}
+const Quote = ({ t, className }) => (t ? <span className={className}>“{t}”</span> : null);
+
 export function Stories({ b }) {
   const [n, setN] = useState(0);
   const [play, setPlay] = useState(false);
-  const c = b.items?.[n] || b.items?.[0];
+  const c = b?.items?.[n] || b?.items?.[0];
   if (!c) return null;
+  const file = fileOf(c);
+  const id = file ? '' : ytOf(c.link);
+  const choose = (i) => { setN(i); setPlay(true); };
   return (
     <section className={`${W} py-14`}>
       <h2 className="text-center text-3xl font-extrabold">{b.title}</h2><p className="mb-8 mt-3 text-center text-slate-400">{b.text}</p>
       <div className="grid items-start gap-6 lg:grid-cols-[2.3fr_1fr]">
         <div className="min-w-0">
           <div className="relative aspect-video overflow-hidden rounded-2xl bg-black shadow-xl">
-            {play ? <iframe className="h-full w-full" src={`https://www.youtube.com/embed/${yt(c.link)}?autoplay=1`} allow="autoplay; encrypted-media; fullscreen" title={c.title} />
-              : <button className="h-full w-full" onClick={() => setPlay(true)} aria-label="Play video"><img src={c.image.replace('mqdefault', 'maxresdefault')} onError={(e) => { if (e.currentTarget.src !== c.image) e.currentTarget.src = c.image; }} alt={c.title} className="h-full w-full object-cover" /><span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-xl text-primary">▶</span></button>}
+            {file ? (
+              play ? <video key={file} src={file} poster={c.image || undefined} controls autoPlay playsInline className="h-full w-full bg-black object-contain" />
+                : <button className="h-full w-full" onClick={() => setPlay(true)} aria-label="Play video">
+                    {c.image ? <img src={c.image} alt={c.title} className="h-full w-full object-cover" /> : <video src={file + '#t=0.5'} preload="metadata" muted playsInline className="h-full w-full object-cover" />}
+                    <span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-xl text-primary">▶</span></button>
+            ) : play && id ? <iframe key={id} className="h-full w-full" src={`https://www.youtube.com/embed/${id}?autoplay=1`} allow="autoplay; encrypted-media; fullscreen" allowFullScreen title={c.title} />
+              : <button className="h-full w-full" onClick={() => (id ? setPlay(true) : window.open(c.link, '_blank', 'noopener'))} aria-label="Play video"><img src={(c.image || '').replace('mqdefault', 'maxresdefault')} onError={(e) => { if (c.image && e.currentTarget.src !== c.image) e.currentTarget.src = c.image; }} alt={c.title} className="h-full w-full object-cover" /><span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-xl text-primary">▶</span></button>}
           </div>
-          <p className="mt-4 font-bold">{c.title}</p><p className="text-sm text-slate-400">“{c.text}”</p>
+          <p className="mt-4 font-bold">{c.title}</p><Quote t={c.text} className="block text-sm text-slate-400" />
         </div>
-        {/* desktop: vertical list of the other videos */}
-        <div className="hidden space-y-4 lg:block">{b.items.map((x, i) => i !== n && (
-          <button key={i} onClick={() => { setN(i); setPlay(true); }} className="flex w-full items-center gap-3 rounded-xl border bg-white p-2.5 text-left">
-            <img src={x.image} alt="" className="aspect-video w-32 shrink-0 rounded-lg object-cover" />
-            <span className="min-w-0"><b className="block text-sm">{x.title}</b><span className="line-clamp-2 text-xs text-slate-400">“{x.text}”</span></span>
+        {/* desktop: vertical list of the other videos (scrolls when the channel has many) */}
+        <div className="hidden max-h-[34rem] space-y-4 overflow-y-auto pr-1 lg:block">{b.items.map((x, i) => i !== n && (
+          <button key={i} onClick={() => choose(i)} className="flex w-full items-center gap-3 rounded-xl border bg-white p-2.5 text-left">
+            <Thumb x={x} className="aspect-video w-32 shrink-0 rounded-lg bg-slate-900 object-cover" />
+            <span className="min-w-0"><b className="line-clamp-2 block text-sm">{x.title}</b><Quote t={x.text} className="line-clamp-2 text-xs text-slate-400" /></span>
           </button>))}</div>
         {/* mobile / tablet: slider with left-right arrows, tap a card to play it */}
         <div className="min-w-0 lg:hidden">
           <Rail small gap="gap-3">
             {b.items.map((x, i) => (
-              <button key={i} onClick={() => { setN(i); setPlay(true); }} aria-label={`Play: ${x.title}`} className={`flex w-[82%] shrink-0 snap-start items-center gap-3 rounded-xl border bg-white p-2.5 text-left sm:w-80 ${i === n ? 'border-primary ring-1 ring-primary' : ''}`}>
-                <img src={x.image} alt="" className="aspect-video w-24 shrink-0 rounded-lg object-cover sm:w-28" />
-                <span className="min-w-0"><b className="block truncate text-sm">{x.title}</b><span className="line-clamp-2 text-xs text-slate-400">“{x.text}”</span></span>
+              <button key={i} onClick={() => choose(i)} aria-label={`Play: ${x.title}`} className={`flex w-[82%] shrink-0 snap-start items-center gap-3 rounded-xl border bg-white p-2.5 text-left sm:w-80 ${i === n ? 'border-primary ring-1 ring-primary' : ''}`}>
+                <Thumb x={x} className="aspect-video w-24 shrink-0 rounded-lg bg-slate-900 object-cover sm:w-28" />
+                <span className="min-w-0"><b className="line-clamp-2 block text-sm">{x.title}</b><Quote t={x.text} className="line-clamp-2 text-xs text-slate-400" /></span>
               </button>))}
           </Rail>
         </div>

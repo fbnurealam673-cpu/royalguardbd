@@ -36,7 +36,10 @@ export default function ResourceManager({ resource }) {
 
   const blank = (extra = {}) => ({ ...Object.fromEntries(R.fields.map((f) => [f.name, f.default ?? (f.type === 'bool' ? false : '')])), ...extra });
   const save = async (e) => {
-    e.preventDefault(); setErr(''); setBusy(true);
+    e.preventDefault(); setErr('');
+    const miss = R.fields.find((f) => f.required && f.type !== 'bool' && !String(form[f.name] ?? '').trim());
+    if (miss) return setErr(`"${miss.label}" দিতে হবে।`);
+    setBusy(true);
     const { id, ...body } = form;
     const r = await fetch(`/api/admin/${resource}${id ? '/' + id : ''}`, { method: id ? 'PUT' : 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     const d = await r.json(); setBusy(false);

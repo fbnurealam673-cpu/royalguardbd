@@ -1,2 +1,10 @@
 import ResourceManager from '@/components/admin/ResourceManager';
-export default function Page() { return <ResourceManager resource="stories" />; }
+import YoutubeChannel from '@/components/admin/YoutubeChannel';
+export default function Page() {
+  return (
+    <>
+      <YoutubeChannel />
+      <ResourceManager resource="stories" />
+    </>
+  );
+}

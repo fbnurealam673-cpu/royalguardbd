@@ -1,6 +1,9 @@
 'use client';
 import { useEffect, useState } from 'react';
 import D from '@/lib/content.json';
+import MediaInput from '@/components/admin/MediaInput';
+
+const MEDIA = { image: ['image', 'ছবি'], video: ['video', 'ভিডিও'] };
 
 export default function Content() {
   const [slug, setSlug] = useState('home');
@@ -8,7 +11,7 @@ export default function Content() {
   const [msg, setMsg] = useState('');
   useEffect(() => { setBlocks(null); setMsg(''); fetch('/api/admin/content?slug=' + slug).then((r) => r.json()).then((d) => setBlocks(d.blocks)).catch(() => setMsg('Load hoyni')); }, [slug]);
   const edit = (fn) => { const c = structuredClone(blocks); fn(c); setBlocks(c); };
-  const field = (obj, key, set) => (
+  const field = (obj, key, set) => MEDIA[key] ? <MediaInput key={key} kind={MEDIA[key][0]} label={MEDIA[key][1]} value={obj[key]} onChange={set} /> : (
     <label key={key} className="block text-xs font-semibold">{key}
       <textarea rows={key === 'text' ? 4 : 1} className="input" value={obj[key]} onChange={(e) => set(e.target.value)} />
     </label>);
