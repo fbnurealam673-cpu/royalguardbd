@@ -6,10 +6,13 @@ import { questions } from '@/lib/jobs';
 // file type is checked by its first bytes, not by the name the browser sends
 const TYPES = { pdf: ['25504446', 'application/pdf'], docx: ['504b0304', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'], jpg: ['ffd8ff', 'image/jpeg'], jpeg: ['ffd8ff', 'image/jpeg'], png: ['89504e47', 'image/png'] };
 const bad = (error, status = 400) => NextResponse.json({ error }, { status });
+// Vercel rejects any request or response body over 4.5 MB, so CV + extra file together must stay
+// under 4 MB — that way the upload goes through AND the admin can always download the file again
+const MAX = 4 * 1024 * 1024;
 
 async function read(file, allowed) {
   const ext = file.name.split('.').pop().toLowerCase();
-  if (!allowed.includes(ext) || file.size > 5 * 1024 * 1024) return null;
+  if (!allowed.includes(ext) || file.size > MAX) return null;
   const data = Buffer.from(await file.arrayBuffer());
   return data.toString('hex', 0, 4).startsWith(TYPES[ext][0]) ? { name: file.name.slice(-120), mime: TYPES[ext][1], data } : null;
 }
@@ -31,9 +34,10 @@ export async function POST(req) {
     answers.push(`${q.label}: ${a}`);
   }
   const cv = f.get('cv')?.size ? await read(f.get('cv'), ['pdf', 'docx']) : null;
-  if (!cv) return bad('CV must be a PDF or DOCX up to 5 MB.');
+  if (!cv) return bad('CV must be a PDF or DOCX up to 4 MB.');
   const extra = f.get('extra')?.size ? await read(f.get('extra'), Object.keys(TYPES)) : null;
-  if (f.get('extra')?.size && !extra) return bad('Extra file must be PDF, DOCX, JPG or PNG up to 5 MB.');
+  if (f.get('extra')?.size && !extra) return bad('Extra file must be PDF, DOCX, JPG or PNG up to 4 MB.');
+  if (cv.data.length + (extra ? extra.data.length : 0) > MAX) return bad('CV and extra file together must be under 4 MB.');
   // files are saved privately (JobFile) with the applicant's name, so the admin finds them in
   // Media Library → Applicant files and inside the inquiry, and can view or download them
   const meta = { applicant: v('name').slice(0, 120), job: job.title.slice(0, 190) };

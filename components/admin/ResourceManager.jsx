@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
-import { Plus, Pencil, Trash2, X, Search, FolderPlus, FileUp, FileDown } from 'lucide-react';
+import { Plus, Pencil, Trash2, X, Search, FolderPlus, FileUp, FileDown, FileText } from 'lucide-react';
 import { RESOURCES } from '@/lib/resources';
 import { imgs, tk, catTree, catOptions } from '@/lib/utils';
 import Field from './Field';
@@ -131,6 +131,7 @@ export default function ResourceManager({ resource }) {
               <tr key={row.id} className="hover:bg-slate-50/60">
                 {R.columns.map((c) => <td key={c.key} className="px-3 py-2">{cell(row, c)}</td>)}
                 <td className="whitespace-nowrap px-3 py-2 text-right">
+                  {resource === 'inquiries' && fileIds(row.message)[0] && <a href={`/api/admin/cv/${fileIds(row.message)[0]}?view=1`} target="_blank" rel="noreferrer" title="CV দেখুন" aria-label="Open CV" className="mr-2 inline-flex items-center gap-1 rounded bg-primary/10 px-1.5 py-0.5 align-middle text-xs font-semibold text-primary hover:bg-primary/20"><FileText size={14} /> CV</a>}
                   {isCat && <button aria-label="Add sub-category" title="Add sub-category" onClick={() => setForm(blank({ parentId: row.id }))} className="mr-2 text-emerald-600"><FolderPlus size={16} /></button>}
                   <button aria-label="Edit" onClick={() => setForm(Object.fromEntries([['id', row.id], ['slug', row.slug], ...R.fields.map((f) => [f.name, row[f.name] ?? f.default ?? (f.type === 'bool' ? false : '')])]))} className="mr-2 text-primary"><Pencil size={16} /></button>
                   <button aria-label="Delete" onClick={() => del(row)} className="text-red-500"><Trash2 size={16} /></button>
@@ -150,10 +151,10 @@ export default function ResourceManager({ resource }) {
               <h2 className="text-lg font-semibold">{form.id ? 'Edit' : 'Add'} — {R.label}</h2>
               <button type="button" aria-label="Close" onClick={() => setForm(null)}><X /></button>
             </div>
+            {resource === 'inquiries' && form.id && <ApplicantFiles mode="inquiry" ids={fileIds(form.message)} />}
             {R.fields.filter((f) => !f.showIf || f.showIf(form)).map((f) => (
               <Field key={f.name} f={f} form={form} resource={resource} value={form[f.name]} options={f.optionsFrom ? catOpts : f.options} onChange={(v) => setForm({ ...form, [f.name]: v })} />
             ))}
-            {resource === 'inquiries' && form.id && <ApplicantFiles mode="inquiry" ids={fileIds(form.message)} />}
             {err && <p className="rounded bg-red-50 p-2 text-sm text-red-600">{err}</p>}
             <div className="flex justify-end gap-2">
               <button type="button" onClick={() => setForm(null)} className="btn-outline px-4 py-2 text-sm">Cancel</button>

@@ -1,4 +1,5 @@
 import InquiryForm from './InquiryForm';
+import HeroImages, { heroImages } from './HeroImages';
 import D from '@/lib/content.json';
 
 export function getBlocks(page) {
@@ -8,10 +9,10 @@ export function getBlocks(page) {
 const wrap = 'mx-auto max-w-6xl px-4';
 export default function Blocks({ blocks, form, products }) {
   return blocks.map((b, i) => {
-    if (b.type === 'hero') return (
+    if (b.type === 'hero') { const pics = heroImages(b); return (
       <section key={i} className={b.dark === 'yes' ? 'bg-slate-900 py-14 text-white' : 'pt-10'}>
-        <div className={`${wrap} grid items-center gap-8 ${b.image ? 'md:grid-cols-2' : ''}`}><div><h1 className="text-3xl font-extrabold md:text-5xl">{b.title}</h1><p className="mt-4 max-w-2xl whitespace-pre-line leading-7 opacity-80">{b.text}</p>{b.button && <a href={b.link} className="btn-solid mt-6 rounded-full px-6 py-3">{b.button}</a>}</div>{b.image && <img src={b.image} alt={b.title} className="mx-auto max-h-96 w-full rounded-xl object-contain" />}</div>
-      </section>);
+        <div className={`${wrap} grid items-center gap-8 ${pics.length ? 'md:grid-cols-2' : ''}`}><div><h1 className="text-3xl font-extrabold md:text-5xl">{b.title}</h1><p className="mt-4 max-w-2xl whitespace-pre-line leading-7 opacity-80">{b.text}</p>{b.button && <a href={b.link} className="btn-solid mt-6 rounded-full px-6 py-3">{b.button}</a>}</div>{pics.length > 0 && <HeroImages images={pics} alt={b.title} />}</div>
+      </section>); }
     if (b.type === 'cards') return (
       <section key={i} className={`${wrap} py-8`}>
         {b.title && <h2 className="mb-4 text-2xl font-bold">{b.title}</h2>}

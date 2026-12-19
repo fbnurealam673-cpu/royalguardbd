@@ -320,8 +320,3 @@ model Comparison {
   sortOrder  Int     @default(0)
   active     Boolean @default(true)
 }
-
-datasource db {
-  provider = "mysql"
-  url      = env("DATABASE_URL")
-}

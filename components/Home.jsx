@@ -3,6 +3,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import ProductCard from './ProductCard';
 import Rail from './Rail';
+import HeroImages, { heroImages } from './HeroImages';
 
 const W = 'mx-auto max-w-6xl px-4';
 const yt = (l) => String(l).split(/youtu\.be\/|v=/)[1]?.split(/[?&]/)[0];
@@ -110,7 +111,7 @@ export default function Home({ blocks, cats }) {
     const k = b.id;
     if (k === 'hero') return (
       <section key={i} className="relative flex min-h-[480px] flex-col justify-end overflow-hidden bg-slate-800 lg:h-[720px]">
-        {b.video ? <video src={b.video} poster={b.image} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover" /> : <img src={b.image} alt={b.title} className="absolute inset-0 h-full w-full object-cover" />}
+        {b.video ? <video src={b.video} poster={heroImages(b)[0]} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover" /> : <HeroImages images={heroImages(b)} alt={b.title} fill />}
         <h1 className="sr-only">{b.title}</h1>
         <div className="relative flex justify-center gap-3 pb-6"><Btn href="/about">Learn More</Btn><Btn href={b.link} line>{b.button}</Btn></div>
         <div className={`${W} relative w-full pb-5`}><div className="grid grid-cols-2 gap-4 rounded-xl bg-black/50 p-5 text-white backdrop-blur lg:grid-cols-4">{blocks.find((x) => x.id === 'stats')?.items.map((s) => <div key={s.title}><p className="text-sm font-bold">{s.title}</p><p className="text-xs opacity-70">{s.text}</p></div>)}</div></div>

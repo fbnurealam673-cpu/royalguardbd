@@ -1,17 +1,22 @@
 'use client';
 import { useState } from 'react';
 
+// must match MAX in app/api/apply/route.js (Vercel refuses bodies over 4.5 MB)
+const MAX = 4 * 1024 * 1024;
+
 export default function ApplyForm({ slug, title, questions }) {
   const [msg, setMsg] = useState('');
   const [busy, setBusy] = useState(false);
   async function send(e) {
     e.preventDefault();
     const form = e.currentTarget;
+    const size = (n) => form.elements[n]?.files?.[0]?.size || 0;
+    if (size('cv') + size('extra') > MAX) return setMsg('CV and extra file together must be under 4 MB. Please send a smaller file.');
     setBusy(true); setMsg('');
     try {
       const r = await fetch('/api/apply', { method: 'POST', body: new FormData(form) });
-      const d = await r.json();
-      setMsg(r.ok ? 'Application sent. We will contact you.' : d.error);
+      const d = await r.json().catch(() => ({}));
+      setMsg(r.ok ? 'Application sent. We will contact you.' : r.status === 413 ? 'Files are too large. CV and extra file together must be under 4 MB.' : d.error || 'Could not send. Please try again.');
       if (r.ok) form.reset();
     } catch { setMsg('Could not send. Check your connection and try again.'); }
     setBusy(false);
@@ -33,8 +38,8 @@ export default function ApplyForm({ slug, title, questions }) {
         ? <select name={`q${i}`} required className="input"><option value="">Select...</option>{q.opts.map((o) => <option key={o}>{o}</option>)}</select>
         : <input name={`q${i}`} type={q.type} required className="input" />))}
       {field('Portfolio links * (https://, up to 3)', <textarea name="links" required rows={3} className="input" />, true)}
-      {field('CV * (PDF or DOCX, max 5 MB)', <input name="cv" type="file" required accept=".pdf,.docx" className="input" />)}
-      {field('Extra file — photo or other document (PDF, DOCX, JPG, PNG, max 5 MB)', <input name="extra" type="file" accept=".pdf,.docx,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" className="input" />)}
+      {field('CV * (PDF or DOCX, max 4 MB)', <input name="cv" type="file" required accept=".pdf,.docx" className="input" />)}
+      {field('Extra file — photo or other document (PDF, DOCX, JPG, PNG; CV + extra max 4 MB)', <input name="extra" type="file" accept=".pdf,.docx,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" className="input" />)}
       {field('Cover note (optional)', <textarea name="note" maxLength={3000} rows={5} className="input" />, true)}
       {msg && <p role="status" className="text-sm font-medium sm:col-span-2">{msg}</p>}
       <button disabled={busy} className="btn-solid rounded-full py-3 sm:col-span-2">{busy ? 'Sending...' : 'Submit application'}</button>
