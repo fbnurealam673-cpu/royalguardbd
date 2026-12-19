@@ -5,6 +5,9 @@ import { questions } from '@/lib/jobs';
 
 // file type is checked by its first bytes, not by the name the browser sends
 const TYPES = { pdf: ['25504446', 'application/pdf'], docx: ['504b0304', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'], jpg: ['ffd8ff', 'image/jpeg'], jpeg: ['ffd8ff', 'image/jpeg'], png: ['89504e47', 'image/png'] };
+export const runtime = 'nodejs';
+export const maxDuration = 30; // seconds — room to save two files to the database
+
 const bad = (error, status = 400) => NextResponse.json({ error }, { status });
 // Vercel rejects any request or response body over 4.5 MB, so CV + extra file together must stay
 // under 4 MB — that way the upload goes through AND the admin can always download the file again
@@ -41,14 +44,23 @@ export async function POST(req) {
   // files are saved privately (JobFile) with the applicant's name, so the admin finds them in
   // Media Library → Applicant files and inside the inquiry, and can view or download them
   const meta = { applicant: v('name').slice(0, 120), job: job.title.slice(0, 190) };
-  const files = [];
-  for (const [kind, file] of [['cv', cv], ['extra', extra]]) {
-    if (file) files.push(await prisma.jobFile.create({ data: { ...file, ...meta, kind }, select: { id: true } }));
+  try {
+    // all-or-nothing: if any step fails, no half-saved files or applications are left behind
+    await prisma.$transaction(async (tx) => {
+      const files = [];
+      for (const [kind, file] of [['cv', cv], ['extra', extra]]) {
+        if (file) files.push(await tx.jobFile.create({ data: { ...file, ...meta, kind }, select: { id: true } }));
+      }
+      const inquiry = await tx.inquiry.create({ data: {
+        type: 'career', name: meta.applicant, phone: v('phone').slice(0, 20), email: v('email').slice(0, 150), subject: meta.job,
+        message: [`Area: ${v('area')}`, ...answers, `Portfolio: ${links.join(' ')}`, `CV: /api/admin/cv/${files[0].id}`, files[1] && `Extra: /api/admin/cv/${files[1].id}`, v('note')].filter(Boolean).join('\n'),
+      } });
+      await tx.jobFile.updateMany({ where: { id: { in: files.map((x) => x.id) } }, data: { inquiryId: inquiry.id } });
+    }, { maxWait: 10000, timeout: 25000 });
+  } catch (e) {
+    // full details go to Vercel → Logs; the applicant only sees a plain message
+    console.error('[apply] could not save application:', e);
+    return bad('Sorry, we could not save your application right now. Please try again in a few minutes or contact us by phone.', 500);
   }
-  const inquiry = await prisma.inquiry.create({ data: {
-    type: 'career', name: meta.applicant, phone: v('phone'), email: v('email').slice(0, 150), subject: meta.job,
-    message: [`Area: ${v('area')}`, ...answers, `Portfolio: ${links.join(' ')}`, `CV: /api/admin/cv/${files[0].id}`, files[1] && `Extra: /api/admin/cv/${files[1].id}`, v('note')].filter(Boolean).join('\n'),
-  } });
-  await prisma.jobFile.updateMany({ where: { id: { in: files.map((x) => x.id) } }, data: { inquiryId: inquiry.id } });
   return NextResponse.json({ ok: true });
 }

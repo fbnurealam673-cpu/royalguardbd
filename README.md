@@ -16,7 +16,7 @@ Admin: http://localhost:3000/admin (seed e deya email/password).
 
 ## Online deploy
 - **VPS / cPanel:** `npm run build && npm start` (port 3000), nginx proxy, `client_max_body_size 50M;` (image upload). HTTPS hole `.env` e `COOKIE_SECURE="true"`.
-- **Vercel:** hosted MySQL (TiDB Cloud / Aiven) lagbe. Vercel e `DATABASE_URL`, `JWT_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `COOKIE_SECURE=true`, `NEXT_PUBLIC_SITE_URL` env dao. Prothombar `npx prisma db push` ar `npm run seed` nijer PC theke oi DATABASE_URL diye chalao.
+- **Vercel:** hosted MySQL (TiDB Cloud / Aiven) lagbe. Vercel e `DATABASE_URL`, `JWT_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `COOKIE_SECURE=true`, `NEXT_PUBLIC_SITE_URL` env dao. Prothombar `npx prisma db push` ar `npm run seed` nijer PC theke oi DATABASE_URL diye chalao. Er por protibar Vercel deploy er somoy `scripts/db-sync.js` nije theke notun table/column database e jog kore. Data muche jay emon kono change hole deploy theme jay, live site ager motoi chole.
 
 ## Dashboard theke ki ki change kora jay
 | Menu | Ki change hobe |
