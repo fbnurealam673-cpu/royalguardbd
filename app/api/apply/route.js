@@ -1,0 +1,44 @@
+import { NextResponse } from 'next/server';
+import { prisma } from '@/lib/prisma';
+import { limited, ip } from '@/lib/limit';
+import { questions } from '@/lib/jobs';
+
+// file type is checked by its first bytes, not by the name the browser sends
+const TYPES = { pdf: ['25504446', 'application/pdf'], docx: ['504b0304', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'], jpg: ['ffd8ff', 'image/jpeg'], jpeg: ['ffd8ff', 'image/jpeg'], png: ['89504e47', 'image/png'] };
+const bad = (error, status = 400) => NextResponse.json({ error }, { status });
+
+async function read(file, allowed) {
+  const ext = file.name.split('.').pop().toLowerCase();
+  if (!allowed.includes(ext) || file.size > 5 * 1024 * 1024) return null;
+  const data = Buffer.from(await file.arrayBuffer());
+  return data.toString('hex', 0, 4).startsWith(TYPES[ext][0]) ? { name: file.name.slice(-120), mime: TYPES[ext][1], data } : null;
+}
+
+export async function POST(req) {
+  if (limited('apply:' + ip(req), 5)) return bad('Too many requests. Try again in a few minutes.', 429);
+  let f;
+  try { f = await req.formData(); } catch { return bad('Invalid request'); }
+  const v = (k) => String(f.get(k) || '').trim().slice(0, 3000);
+  const job = await prisma.job.findFirst({ where: { slug: v('slug'), active: true } });
+  if (!job) return bad('This position is closed.');
+  if (v('name').length < 2 || !/^[0-9+\-\s()]{6,20}$/.test(v('phone')) || !/^\S+@\S+\.\S+$/.test(v('email'))) return bad('Check your name, mobile number and email.');
+  const links = v('links').split(/\s+/).filter(Boolean);
+  if (!links.length || links.length > 3 || links.some((l) => !l.startsWith('https://'))) return bad('Add 1 to 3 portfolio links starting with https://');
+  const answers = [];
+  for (const [i, q] of questions(job.questions).entries()) {
+    const a = f.getAll(`q${i}`).join(', ').slice(0, 300);
+    if (!a) return bad(`Please answer: ${q.label}`);
+    answers.push(`${q.label}: ${a}`);
+  }
+  const cv = f.get('cv')?.size ? await read(f.get('cv'), ['pdf', 'docx']) : null;
+  if (!cv) return bad('CV must be a PDF or DOCX up to 5 MB.');
+  const extra = f.get('extra')?.size ? await read(f.get('extra'), Object.keys(TYPES)) : null;
+  if (f.get('extra')?.size && !extra) return bad('Extra file must be PDF, DOCX, JPG or PNG up to 5 MB.');
+  const files = [];
+  for (const file of [cv, extra].filter(Boolean)) files.push(await prisma.jobFile.create({ data: file, select: { id: true } }));
+  await prisma.inquiry.create({ data: {
+    type: 'career', name: v('name').slice(0, 120), phone: v('phone'), email: v('email').slice(0, 150), subject: job.title.slice(0, 190),
+    message: [`Area: ${v('area')}`, ...answers, `Portfolio: ${links.join(' ')}`, `CV: /api/admin/cv/${files[0].id}`, files[1] && `Extra: /api/admin/cv/${files[1].id}`, v('note')].filter(Boolean).join('\n'),
+  } });
+  return NextResponse.json({ ok: true });
+}
