@@ -36,7 +36,7 @@ export default function MultiImageInput({ label, value, update, hint }) {
   };
   const addLink = () => {
     const v = link.trim();
-    if (!/^(https:\/\/|\/)/i.test(v)) return alert('লিংক https:// অথবা / দিয়ে শুরু হতে হবে।');
+    if (!/^(\/(?!\/)|https:\/\/)/i.test(v)) return alert('লিংক https:// অথবা / দিয়ে শুরু হতে হবে।');
     add([v]); setLink(''); setShowLink(false);
   };
   const box = 'flex h-24 w-24 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed text-xs text-slate-500 hover:border-primary hover:text-primary';

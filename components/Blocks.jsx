@@ -1,5 +1,6 @@
 import InquiryForm from './InquiryForm';
-import HeroImages, { heroImages } from './HeroImages';
+import HeroImages from './HeroImages';
+import { heroImages } from '@/lib/heroImages';
 import D from '@/lib/content.json';
 
 export function getBlocks(page) {

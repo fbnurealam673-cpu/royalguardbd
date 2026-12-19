@@ -3,7 +3,8 @@ import { useState } from 'react';
 import Link from 'next/link';
 import ProductCard from './ProductCard';
 import Rail from './Rail';
-import HeroImages, { heroImages } from './HeroImages';
+import HeroImages from './HeroImages';
+import { heroImages } from '@/lib/heroImages';
 
 const W = 'mx-auto max-w-6xl px-4';
 const yt = (l) => String(l).split(/youtu\.be\/|v=/)[1]?.split(/[?&]/)[0];

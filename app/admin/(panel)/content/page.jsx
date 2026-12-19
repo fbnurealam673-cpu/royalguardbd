@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import D from '@/lib/content.json';
 import MediaInput from '@/components/admin/MediaInput';
 import MultiImageInput from '@/components/admin/MultiImageInput';
-import { heroImages } from '@/components/HeroImages';
+import { heroImages } from '@/lib/heroImages';
 
 const MEDIA = { image: ['image', 'ছবি'], video: ['video', 'ভিডিও'] };
 
