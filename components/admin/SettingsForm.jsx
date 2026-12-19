@@ -39,7 +39,7 @@ const GROUPS = [
     { name: 'phone', label: 'Phone', type: 'text' }, { name: 'phone2', label: 'Second phone', type: 'text' }, { name: 'openingHours', label: 'Opening hours', type: 'text' }, { name: 'mapUrl', label: 'Google Maps link', type: 'text' }, { name: 'businessName', label: 'Legal business name (for Google)', type: 'text' }, { name: 'bookMeetingText', label: 'Header meeting button text', type: 'text' }, { name: 'bookMeetingLink', label: 'Header meeting button link', type: 'text' }, { name: 'lang', label: 'Site language code (en / bn)', type: 'text' }, { name: 'email', label: 'Email', type: 'text' }, { name: 'address', label: 'Address', type: 'text' },
     { name: 'footerAbout', label: 'Footer about text', type: 'textarea' }, { name: 'copyright', label: 'Copyright text', type: 'text' },
   ] },
-  { id: 'affiliate', title: 'Affiliate page images (/affiliate)', note: 'Affiliate পেজের ৪টি প্রোডাক্ট ছবি। খালি থাকলে placeholder দেখাবে। সাদা/স্বচ্ছ ব্যাকগ্রাউন্ডের ছবি (PNG) ভালো।', fields: [
+  { id: 'affiliate', title: 'Affiliate page images (/affiliate)', note: 'Affiliate পেজের ৪টি প্রোডাক্ট ছবি। Page design edit → affiliates-এ ছবি দিলে সেটাই দেখাবে, এগুলো তখন ব্যাকআপ। সাদা/স্বচ্ছ ব্যাকগ্রাউন্ডের ছবি (PNG) ভালো।', fields: [
     { name: 'affHeroImage', label: 'Hero image (top, on the pink circle — tall smart lock, PNG)', type: 'image' },
     { name: 'affLockImage', label: 'Row 01 image (smart lock)', type: 'image' },
     { name: 'affSwitchImage', label: 'Row 04 image (smart switch)', type: 'image' },

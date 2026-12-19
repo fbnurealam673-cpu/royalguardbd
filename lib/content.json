@@ -124,93 +124,227 @@
  ],
  "affiliates": [
   {
-   "type": "hero",
-   "dark": "yes",
-   "title": "Earn up to ৳1,00,000",
-   "text": "For every customer you refer to RoyalGuardBD.\nপরিচিতজনকে স্মার্টলাইফের কথা বলুন, তাঁদের প্রতিটি অর্ডারে পান ৬% পর্যন্ত।"
-  },
-  {
-   "type": "cards",
-   "title": "Our customers. Our brand ambassadors.",
+   "id": "hero",
+   "type": "1. Hero (top of page)",
+   "eyebrow": "RoyalGuardBD affiliate programme",
+   "lead": "Earn up to",
+   "title": "for every customer you refer to RoyalGuardBD.",
+   "bangla": "পরিচিতজনকে স্মার্টলাইফের কথা বলুন, তাঁদের প্রতিটি অর্ডারে পান ৬% পর্যন্ত।",
+   "button": "Become an ambassador",
+   "note": "6% is the rate for RoyalGuardBD customers; everyone else earns 4%. Up to ৳1,00,000 per referred customer. The full rule is written out below, with examples.",
+   "image": "",
+   "caption": "Ovalin Edge smart lock",
+   "itemKeys": [
+    "title",
+    "text"
+   ],
    "items": [
     {
-     "title": "6%",
-     "text": "RoyalGuardBD customers: anyone who has bought from RoyalGuardBD."
+     "title": "6% of what they pay",
+     "text": "For RoyalGuardBD customers. Paid to bKash, Nagad or your bank within 7 working days."
     },
     {
-     "title": "4%",
-     "text": "Everyone else: friends of RoyalGuardBD who recommend us."
+     "title": "৳500 off for your friend",
+     "text": "On their first order of ৳10,000 or more."
+    },
+    {
+     "title": "Every step in view",
+     "text": "Your dashboard shows each referral and its reward."
     }
    ]
   },
   {
-   "type": "cards",
-   "title": "Attention can be bought. A recommendation has to be earned.",
+   "id": "ambassadors",
+   "type": "2. Our customers / brand ambassadors",
+   "title": "Our customers.",
+   "title2": "Our brand ambassadors.",
+   "text": "RoyalGuardBD grows through your recommendations. Most of our customers discover RoyalGuardBD through the positive experiences shared by friends and family. We dedicate part of our marketing budget to thanking you for that trust and support.",
+   "bangla": "আপনার ভরসায় বাড়ছে আমাদের পরিচিতি। সেই ভরসার মূল্য দিই আমরা।",
+   "button": "Become an ambassador",
+   "button2": "Why customers recommend us"
+  },
+  {
+   "id": "why",
+   "type": "3. Why customers recommend us (5 rows)",
+   "eyebrow": "Why customers recommend us",
+   "title": "Attention can be bought.",
+   "title2": "A recommendation has to be earned.",
+   "text": "Our engineers and R&D team, together with our sourcing department, work to make sure you get the best smart home products. Our installation and after-sales teams then look after you for years after the purchase. A recommendation is earned one home at a time, through five things we refuse to rush. If you are thinking of buying from us, this is what you can expect.",
+   "itemKeys": [
+    "step",
+    "eyebrow",
+    "title",
+    "text",
+    "linkText",
+    "link",
+    "image",
+    "caption",
+    "checks"
+   ],
    "items": [
     {
-     "title": "01 We choose what we sell, carefully",
-     "text": "Our security engineers vet every model before it earns a place in our range."
+     "step": "Choose",
+     "eyebrow": "The products we choose",
+     "title": "We choose what we sell, carefully.",
+     "text": "Our security engineers vet every model before it earns a place in our range, and if a version does not meet the bar, we do not sell it at any price. Where cheaper look-alike versions exist, we pick the one that meets our standards, even when it costs more to source.",
+     "linkText": "How we choose our products",
+     "link": "/transparency",
+     "image": "",
+     "caption": "RoyalGuardBD Z2 Pro smart lock",
+     "checks": "Global brands reach us only through authorized distributors; for RoyalGuardBD-branded devices we work with the manufacturer at component level.\nEvery unit is tested by our own team in Bangladesh before delivery."
     },
     {
-     "title": "02 Automating homes in Bangladesh since 2020",
-     "text": "Our own engineers, service bench and brand outlet."
+     "step": "Experience",
+     "eyebrow": "Experience",
+     "title": "Automating homes in Bangladesh since 2020.",
+     "text": "We are an automation company, not a marketplace reselling boxes: our own engineers, our own service bench and a brand outlet you can walk into. Years of completed installations are public on our Facebook and YouTube channels, so you can judge our work before you buy.",
+     "linkText": "About RoyalGuardBD",
+     "link": "/about",
+     "image": "",
+     "caption": "",
+     "checks": "Homes, offices, hotels and developer projects, under one brand and one accountable team.\nEvery flagship lock is mounted and working at our brand outlet. Bring your questions."
     },
     {
-     "title": "03 We listen first, then suggest what fits",
-     "text": "The consultation is free, with no strings attached."
+     "step": "Advise",
+     "eyebrow": "Expert advice before you buy",
+     "title": "We listen first, then suggest what fits.",
+     "text": "Tell us about your home or office and we suggest what fits your routine and your budget. Our engineers check your doors, wiring and Wi-Fi, then give you a room-by-room plan with clear pricing before you commit to anything.",
+     "linkText": "Book a free consultation",
+     "link": "/book-meeting",
+     "image": "",
+     "caption": "",
+     "checks": "The consultation is free, with no strings attached.\nWe explain which features need the internet, which keep working offline, and what the maker's app may collect."
     },
     {
-     "title": "04 Installed by our own people",
-     "text": "No third-party technicians, no guesswork."
+     "step": "Install",
+     "eyebrow": "A careful purchase and installation",
+     "title": "Installed by our own people, set up in your name.",
+     "text": "Every installation is done by RoyalGuardBD's own salaried technicians, people we recruit, train and employ, never commission-based or outsourced installers. Accounts are set up on your phone with your own credentials, and we keep no access to your locks or cameras after handover.",
+     "linkText": "What a RoyalGuardBD installation looks like",
+     "link": "/experience-royalguardbd",
+     "image": "",
+     "caption": "RoyalGuardBD smart switch, 4-gang",
+     "checks": "No third-party technicians, no guesswork, no mess left behind."
     },
     {
-     "title": "05 Our support does not end",
-     "text": "Warranty periods end. Our support does not."
+     "step": "Care",
+     "eyebrow": "After-sales, for years",
+     "title": "Warranty periods end. Our support does not.",
+     "text": "We keep taking calls and providing service for products we sold years ago. Serial numbers go into our records, so your device's service history follows it for as long as you own it.",
+     "linkText": "See our after-sales coverage",
+     "link": "/support",
+     "image": "",
+     "caption": "",
+     "checks": "Spare parts on our own shelf, and service at your home by our own engineers, on our fully covered products.\nWarranty terms are shown on each product page before you buy, in plain words."
     }
    ]
   },
   {
-   "type": "cards",
-   "title": "Choose whichever is easiest",
+   "id": "band",
+   "type": "4. Pink band",
+   "title": "We believe every taka spent on marketing is best spent on our own customers.",
+   "text": "So we share that money with the people whose recommendations bring others to us. If you have ever told someone about RoyalGuardBD, part of our marketing budget is now yours."
+  },
+  {
+   "id": "rates",
+   "type": "5. Two rates (numbers and table are fixed)",
+   "eyebrow": "Giving back",
+   "title": "Two rates.",
+   "title2": "Our customers earn more.",
+   "text": "Anyone can recommend RoyalGuardBD and be rewarded for it. People who already live with our products earn the higher rate, because their word carries the most weight."
+  },
+  {
+   "id": "ways",
+   "type": "6. Three ways to refer",
+   "eyebrow": "Three ways to refer",
+   "title": "Choose whichever is",
+   "title2": "easiest.",
+   "note": "Want to be certain a referral is recorded in your name? Use your link or your code.",
+   "itemKeys": [
+    "title",
+    "text"
+   ],
    "items": [
     {
      "title": "Just recommend us",
-     "text": "Tell your friend about RoyalGuardBD in your own words."
+     "text": "Tell your friend about RoyalGuardBD in your own words. You do not need a link or a code. Then let us know who you referred, before they buy or within 24 hours of their purchase, from your dashboard or by calling us."
     },
     {
      "title": "Share your link",
-     "text": "Your friend fills in a short form and the referral is recorded."
+     "text": "Your friend fills in a short form and the referral is recorded in your name straight away."
     },
     {
      "title": "Give your code",
-     "text": "Your friend mentions your code when they contact us or order."
+     "text": "Your friend mentions your code when they contact us or place their order."
     }
    ]
   },
   {
-   "type": "cards",
-   "title": "Your friend benefits too",
+   "id": "fair",
+   "type": "7. Fair to everyone",
+   "eyebrow": "Fair to everyone",
+   "title": "How we decide whose referral it is",
+   "text": "If your friend was not in contact with RoyalGuardBD before, the referral is yours. If they were already in contact with us, or if more than one person says they referred the same customer, we ask the customer directly who referred them. Their answer decides."
+  },
+  {
+   "id": "pros",
+   "type": "8. For professionals (dark card)",
+   "eyebrow": "For real-estate, interior and construction professionals and hotel & resort owners",
+   "title": "Register once. Your projects count automatically.",
+   "text": "You’ve experienced the quality of RoyalGuardBD products firsthand. Sharing that experience with clients, fellow professionals or other property owners can now earn you referral rewards.\n\nWhether you design, build or manage client properties or own a hotel or resort, register once to get started. Whenever RoyalGuardBD products are installed in your verified projects—including your own hotel or resort—you automatically qualify for the referral reward.",
+   "checks": "No code or separate claim for each order.\nTell us about each project once so we can verify it. Share the client’s name, project name, or hotel or resort name."
+  },
+  {
+   "id": "friend",
+   "type": "9. Your friend benefits too",
+   "eyebrow": "Your friend benefits too",
+   "title": "A better start for the people you recommend.",
+   "text": "Your friend gets ৳500 off their first RoyalGuardBD order of ৳10,000 or more, with the same advice, installation and after-sales care as every RoyalGuardBD customer.",
+   "image": ""
+  },
+  {
+   "id": "faq",
+   "type": "10. FAQ (questions)",
+   "eyebrow": "Questions",
+   "title": "Straight answers.",
+   "text": "The full programme terms are one page long and written in plain words.",
+   "itemKeys": [
+    "title",
+    "text"
+   ],
    "items": [
     {
-     "title": "৳500 off",
-     "text": "On your friend's first RoyalGuardBD order of ৳10,000 or more."
+     "title": "Do I need a link or a code?",
+     "text": "No. You can simply recommend us, then tell us who you referred, before they buy or within 24 hours of their purchase, from your dashboard or by calling us. A link or a code is the surest way to have the referral recorded in your name."
+    },
+    {
+     "title": "Why 6% for customers and 4% for everyone else?",
+     "text": "People who already live with our products know them best, so their word carries the most weight. We reward that with the higher rate. Everyone else who recommends us earns 4%, and enjoys a 6% referral reward after their first purchase."
+    },
+    {
+     "title": "When and how am I paid?",
+     "text": "A reward is earned when the referred order is complete: fully paid, and delivered or installed. We then pay within 7 working days, to bKash, Nagad or a bank account. Payout details are asked later, when your first reward is due."
+    },
+    {
+     "title": "What if my friend was already in contact with RoyalGuardBD?",
+     "text": "If they were already in contact with us, or if more than one person says they referred the same customer, we ask the customer directly who referred them. Their answer decides."
+    },
+    {
+     "title": "I am a designer, developer or hotel owner. How do my projects count?",
+     "text": "Register once, then tell us about each project once so we can verify it. Share the client's name, project name, or hotel or resort name. Whenever RoyalGuardBD products are installed in your verified projects, you automatically qualify for the referral reward."
+    },
+    {
+     "title": "I forgot my password. What do I do?",
+     "text": "Call us on {phone}{email} with your registered mobile number and we will help you get back in."
     }
    ]
   },
   {
-   "type": "text",
-   "title": "For example",
-   "text": "Friend pays ৳10,000 → Customer ৳600 · Friend of RoyalGuardBD ৳400\n৳20,000 → ৳1,200 · ৳800\n৳50,000 → ৳3,000 · ৳2,000\n৳1,00,000 → ৳6,000 · ৳4,000\n\n✓ Up to ৳1,00,000 per referred customer, with no limit on how many people you refer\n✓ Earned when the order is complete: paid, delivered or installed\n✓ Paid within 7 working days to bKash, Nagad or a bank account\n✓ A cancelled or refunded order earns nothing"
-  },
-  {
-   "type": "text",
-   "title": "Straight answers",
-   "text": "Do I need a link or a code?\nNo. You can simply recommend us, then tell us who you referred, before they buy or within 24 hours of their purchase."
-  },
-  {
-   "type": "form",
-   "title": "Become an ambassador",
-   "text": "Fill in the short form and our team will contact you.\n\nPaid within 7 working days to bKash, Nagad or a bank account."
+   "id": "join",
+   "type": "11. Join the programme",
+   "eyebrow": "Join the programme",
+   "title": "Two minutes to sign up.",
+   "title2": "Your code is created for you."
   }
  ],
  "transparency": [
